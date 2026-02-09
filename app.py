@@ -4,7 +4,7 @@ app = Flask(__name__)
 
 
 @app.route("/")
-def health_check():
+def home():
     return "Routemate backend is running successfully."
 
 
