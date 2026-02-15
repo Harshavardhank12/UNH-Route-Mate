@@ -1,67 +1,105 @@
 # Technology Evaluation and Feasibility Study
 
 ## Introduction
-Routemate is a web-based commute sharing application designed for people traveling between Manchester and Durham, New Hampshire. The application focuses on fixed routes and fixed schedules, allowing users to find or offer rides to others traveling in the same direction. This document evaluates the technology choices and feasibility of implementing Routemate as a master’s-level project.
 
+Routemate is a web-based commute-sharing application designed for individuals traveling between Manchester and Durham, New Hampshire. The platform focuses on fixed routes and predictable schedules rather than on-demand ride-hailing. This document evaluates the selected technologies and assesses whether the proposed system is technically feasible within the scope of a master’s-level academic project.
 
 ## Backend Framework Evaluation
 
 ### Flask
-Flask is a lightweight Python web framework that is easy to set up and flexible to use. It is suitable for small to medium-sized applications and allows developers to add only the components they need.
 
-**Advantages:**
-- Simple and easy to learn
-- Lightweight and flexible
-- Suitable for rapid development
-- Ideal for academic projects and prototypes
+Flask is a lightweight Python web framework that provides flexibility while keeping the application structure simple. It allows developers to include only the components that are necessary for the project.
+
+Advantages:
+
+- Minimal and easy to understand architecture  
+- Suitable for rapid development and prototyping  
+- Greater control over application structure  
+- Well-suited for small to medium-sized applications  
+
+Because Routemate focuses on a clearly defined route and limited feature set, Flask provides sufficient functionality without adding unnecessary complexity.
+
 
 ### Django
-Django is a full-featured Python web framework that includes many built-in components such as authentication and admin panels.
 
-**Advantages:**
-- Built-in features for large applications
-- Strong security support
+Django is a full-featured Python web framework that includes built-in modules such as authentication systems, an administrative interface, and object-relational mapping.
 
-**Limitations for this project:**
-- Heavier framework than required
-- More complex setup for a small MVP
+Advantages:
 
-**Decision:**  
-Flask is selected because Routemate requires a simple backend to support core features without unnecessary complexity.
+- Strong built-in security features  
+- Integrated authentication and admin tools  
+- Scalable for larger applications  
+
+Limitations for this project:
+
+- Heavier framework than required for the defined scope  
+- Additional complexity for configuration and structure  
+- More features than needed for a minimal fixed-route system  
+
+
+### Backend Decision
+
+Flask is selected as the backend framework because it aligns with the project’s controlled scope and allows for a clean, manageable architecture. Since the primary goal is feasibility validation and structured system design, Flask provides the right balance between flexibility and simplicity.
 
 
 ## Database Evaluation
 
 ### SQLite
-SQLite is a lightweight, file-based database that does not require a separate server.
 
-**Advantages:**
-- Easy to set up
-- No additional configuration required
-- Suitable for development and small-scale applications
+SQLite is a lightweight, file-based relational database that does not require a separate server process. It integrates easily with Python and is suitable for development and moderate workloads.
+
+Advantages:
+
+- Simple setup with no additional server configuration  
+- Minimal overhead  
+- Fully sufficient for structured ride data storage  
+- Ideal for prototypes and academic projects  
+
 
 ### PostgreSQL
-PostgreSQL is a powerful relational database commonly used in production systems.
 
-**Advantages:**
-- Highly scalable
-- Strong performance for large datasets
+PostgreSQL is a robust, open-source relational database system widely used in production environments.
 
-**Limitations for this project:**
-- Requires additional setup and configuration
-- Overkill for an initial MVP
+Advantages:
 
-**Decision:**  
-SQLite is chosen for the initial version of Routemate due to its simplicity and suitability for development and academic use.
+- High scalability and performance  
+- Advanced querying capabilities  
+- Strong support for large datasets  
+
+Limitations for this project:
+
+- Requires additional configuration and maintenance  
+- Unnecessary complexity for a limited-scope prototype  
 
 
-## Web Application vs Mobile Application
-Routemate is designed as a web application to ensure accessibility across devices without requiring users to install a mobile app. A web-based solution also simplifies development and deployment for a master’s project with limited time.
+### Database Decision
+
+SQLite is selected for the initial development phase of Routemate due to its simplicity and ease of integration. The system design remains compatible with potential migration to PostgreSQL if scalability becomes a future requirement.
+
+
+## Web Application vs. Mobile Application
+
+Routemate is intentionally designed as a web application rather than a native mobile application. A web-based approach ensures cross-device accessibility without requiring installation or platform-specific development. It also reduces development overhead and aligns better with the time constraints of a semester-long academic project.
+
+From a feasibility perspective, a web application allows faster iteration and easier deployment while still demonstrating core system design and backend functionality.
 
 
 ## Feasibility Analysis
-The project is feasible within the given timeline as it focuses on core features such as ride listing and matching for fixed routes. Advanced features like payments and real-time tracking are intentionally excluded from the MVP.
+
+The project is technically feasible within the semester timeline because it focuses on a clearly defined and limited feature set:
+
+- Fixed-route ride listings  
+- Basic ride creation and retrieval  
+- Structured database modeling  
+- Simple matching logic based on route and schedule  
+
+Advanced features such as payment integration, real-time GPS tracking, and large-scale user authentication are intentionally excluded from the initial scope to maintain realistic boundaries.
+
+By restricting the system to a defined commuting corridor and limiting functionality to core ride coordination, the project remains achievable without compromising technical depth.
 
 
 ## Conclusion
-The selected technology stack (Flask and SQLite) is appropriate for building Routemate as a reliable, simple, and maintainable commute-sharing application for fixed routes between Manchester and Durham, NH.
+
+The selected technology stack — Flask for backend development and SQLite for data storage — provides a practical and manageable foundation for building Routemate. These technologies support rapid development, clear architectural design, and controlled complexity, making them well-suited for a master’s-level feasibility study and prototype implementation.
+
+Overall, the proposed system is technically realistic within the semester timeline and appropriately scoped for structured academic development.
