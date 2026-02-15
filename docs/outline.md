@@ -11,7 +11,7 @@ More specifically, I am investigating:
 - How a structured commute-sharing system can improve coordination for daily commuters such as students, university staff, and office workers.
 
 
-## Project Objectives.
+## Project Objectives
 
 To support the main goal of the project, the following objectives are defined:
 
@@ -24,7 +24,7 @@ To support the main goal of the project, the following objectives are defined:
 Each objective is achievable within the semester timeline and directly supports the overall investigation.
 
 
-## 3. Methodology
+## Methodology
 
 The project will be completed in structured phases.
 
@@ -48,10 +48,9 @@ The project will be completed in structured phases.
 - SQLite  
 - GitHub for version control and workflow management  
 
-Development will follow the course review cycles to ensure steady and structured progress.
+Development will progress gradually through each review cycle, making sure that every phase builds logically on earlier work
 
-
-## 4. Expected Results
+## Expected Results
 
 The result of my study is the implementation of a functional web-based prototype called **Routemate** that demonstrates schedule-based commute sharing for fixed routes.
 
@@ -65,7 +64,7 @@ The expected outcomes include:
 The project will show how a focused commute-sharing system can provide a practical alternative for regular travelers.
 
 
-## 5. Evaluation Plan
+##  Evaluation Plan
 
 The success of the project will be evaluated based on both functionality and alignment with the original objectives.
 
