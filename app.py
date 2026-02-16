@@ -22,7 +22,7 @@ def db_test():
         conn = get_db_connection()
         conn.close()
         return "Database connection successful."
-    except Exception as e:
+    except sqlite3.Error as e:
         return f"Database connection failed: {e}"
 
 
