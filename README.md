@@ -1,35 +1,35 @@
-# Master’s Project Repository
+# Routemate
 
-This repository is used for the Master’s Project course and is managed through GitHub Classroom.  
-**Students shall update this README file to describe their specific project** 
+## Project Overview
+Routemate is a web-based commute sharing application designed for people traveling between Manchester and Durham, New Hampshire. The platform allows users to find or offer rides based on fixed routes and schedules, providing an affordable alternative to ride-hailing services.
 
 
-## Required Workflow
-All project work must follow this sequence:
+## Problem Addressed
+Ride-hailing services are expensive, rely on dynamic pricing, and are not always available during regular commute hours. Routemate focuses on planned commute sharing for recurring routes.
 
-**Issue → Branch → Pull Request → Instructor Review → Student Merge → Issue Closed**
 
-Working outside this workflow may result in loss of credit.
+## Technology Stack
+- Python
+- Flask
+- SQLite (planned)
+- HTML/CSS (planned)
 
-## Issue and Pull Request Templates
-This repository includes required GitHub Issue and Pull Request templates.
-- All issues must be created using the provided issue templates.
-- All pull requests must include a completed PR Summary Checklist.
 
-## Review Cycles
-The semester is divided into **four review cycles**.
-- Each review cycle requires **one pull request**.
-- Instructor approval is required before any pull request can be merged.
+## Current Status
+- Project proposal completed
+- Technology evaluation documented
+- Initial backend setup completed
+- Repository structure configured
 
-## Branching Rules
-- One branch per issue
-- Branch names must reference the issue number
-- No work may be committed directly to the `main` branch
 
-## Responsibility
-Students are responsible for:
-- Creating and maintaining issues
-- Using branches correctly
-- Submitting pull requests on time
-- Merging approved pull requests
-- Closing issues only after merge
+## How to Run the Project
+1. Create a virtual environment
+2. Install dependencies: `pip install -r requirements.txt`
+3. Run the application: `python app.py`
+4. Open browser and visit: `http://127.0.0.1:5000`
+
+
+## Future Work
+- User registration
+- Ride creation and search
+- Commute matching logic
