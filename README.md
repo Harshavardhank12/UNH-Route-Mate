@@ -1,35 +1,25 @@
-# Master’s Project Repository
+# Routemate – Backend Prototype
 
-This repository is used for the Master’s Project course and is managed through GitHub Classroom.  
-**Students shall update this README file to describe their specific project** 
+This repository contains the initial backend prototype for Routemate, a fixed-route commute-sharing application between Manchester and Durham, New Hampshire. The purpose of this prototype is to validate the technical feasibility of using Flask and SQLite within the defined project scope. It is intentionally minimal and does not include full application features.
+
+## Current Functionality
+
+- Basic Flask application setup
+- Root endpoint (`/`) to confirm the server is running
+- SQLite database connection
+- Test endpoint (`/db-test`) to validate database connectivity
+
+## How to Run the Application
+
+1. Create a virtual environment: `python -m venv venv`
+2. Activate it:
+   - Windows: `venv\Scripts\activate`
+   - macOS: `source venv/bin/activate`
+2. Install dependencies: `pip install -r requirements.txt`
+3. Run the application: `python app.py`
+4. Open a browser and visit: `http://127.0.0.1:5000/` 
+5. To test database connectivity: `http://127.0.0.1:5000/db-test` 
 
 
-## Required Workflow
-All project work must follow this sequence:
-
-**Issue → Branch → Pull Request → Instructor Review → Student Merge → Issue Closed**
-
-Working outside this workflow may result in loss of credit.
-
-## Issue and Pull Request Templates
-This repository includes required GitHub Issue and Pull Request templates.
-- All issues must be created using the provided issue templates.
-- All pull requests must include a completed PR Summary Checklist.
-
-## Review Cycles
-The semester is divided into **four review cycles**.
-- Each review cycle requires **one pull request**.
-- Instructor approval is required before any pull request can be merged.
-
-## Branching Rules
-- One branch per issue
-- Branch names must reference the issue number
-- No work may be committed directly to the `main` branch
-
-## Responsibility
-Students are responsible for:
-- Creating and maintaining issues
-- Using branches correctly
-- Submitting pull requests on time
-- Merging approved pull requests
-- Closing issues only after merge
+## Note
+This prototype is an initial step to confirm that the backend works correctly. Additional features such as ride creation, search, and matching logic will be implemented in later review cycles.
