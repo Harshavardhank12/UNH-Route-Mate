@@ -103,3 +103,22 @@ By restricting the system to a defined commuting corridor and limiting functiona
 The selected technology stack — Flask for backend development and SQLite for data storage — provides a practical and manageable foundation for building Routemate. These technologies support rapid development, clear architectural design, and controlled complexity, making them well-suited for a master’s-level feasibility study and prototype implementation.
 
 Overall, the proposed system is technically realistic within the semester timeline and appropriately scoped for structured academic development.
+
+----------------------------------------------------------------------------------------------------------------------------------
+
+## Cycle 2 — changing the Stack
+
+In Review Cycle 1, I built a basic prototype of RouteMate using Flask and SQLite. It was enough to prove that the server runs and can connect to a database, but as I start building real features like user accounts and ride management, I need to evaluate whether that stack is the right choice going forward.
+
+### Why Move Away from Flask + SQLite?
+
+- SQLite stores everything in a single file. It works fine for one person testing locally, but it doesn't handle multiple users reading and writing at the same time very well.
+- SQLite has no concept of user accounts or passwords at the database level — anyone with access to the file can read everything.
+- Flask works, but I've been reading about FastAPI and it seems to offer some things that would help as the project grows — like automatic input validation and built-in API documentation.
+
+### What I'm Evaluating
+
+1. **FastAPI vs Flask** —  How FastAPI handles form submissions, Jinja2 templating, and authentication compared to Flask, since RouteMate is a server-rendered app and not just an API.
+2. **MySQL vs SQLite** — Whether MySQL is a better fit for RouteMate as it needs to handle multiple users, store passwords securely, and support proper relational data like users, rides, and bookings.
+3. **SQLAlchemy as ORM** — The benefits of using SQLAlchemy to manage database operations instead of writing raw SQL, especially for keeping the code clean and preventing security issues like SQL injection
+
