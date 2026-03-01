@@ -104,7 +104,9 @@ The selected technology stack — Flask for backend development and SQLite for d
 
 Overall, the proposed system is technically realistic within the semester timeline and appropriately scoped for structured academic development.
 
-----------------------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------
+
 
 ## Cycle 2 — changing the Stack
 
@@ -122,3 +124,30 @@ In Review Cycle 1, I built a basic prototype of RouteMate using Flask and SQLite
 2. **MySQL vs SQLite** — Whether MySQL is a better fit for RouteMate as it needs to handle multiple users, store passwords securely, and support proper relational data like users, rides, and bookings.
 3. **SQLAlchemy as ORM** — The benefits of using SQLAlchemy to manage database operations instead of writing raw SQL, especially for keeping the code clean and preventing security issues like SQL injection
 
+## Flask vs FastAPI — Comparison
+
+### Flask
+
+- Has been around since 2010, huge community and tons of tutorials available
+- Very minimal by default you add extensions for everything (forms, auth, validation)
+- Handles Jinja2 templates natively since it's built on top of the Jinja2 project
+- No built-in input validation, I'd need something like WTForms to validate form data
+- Synchronous by default, which is fine for a small app but could be limiting later
+
+### FastAPI
+
+- Newer framework (released 2018), built on top of Starlette and Pydantic
+- Has built-in request validation through Pydantic if I define what a request should look like, FastAPI automatically rejects bad input
+- Generates interactive API documentation automatically at `/docs` which is helpful for testing
+- Supports async out of the box, which could help if multiple users are booking rides at the same time
+- Jinja2 templates are supported but need manual setup it's not as plug-and-play as Flask for server-rendered pages
+
+### Why I'm Going with FastAPI
+
+For RouteMate, the main reasons are:
+- Built-in validation saves me from writing a lot of manual checks on form data
+- Auto-generated docs make it easier to test and demo the API during reviews
+- Async support is a nice safety net as the app grows
+- The learning experience is more relevant since FastAPI is widely used in the industry right now
+
+The one tradeoff is that form handling and templates need a bit more setup compared to Flask, but it's manageable.
