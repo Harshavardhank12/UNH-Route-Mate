@@ -151,3 +151,29 @@ For RouteMate, the main reasons are:
 - The learning experience is more relevant since FastAPI is widely used in the industry right now
 
 The one tradeoff is that form handling and templates need a bit more setup compared to Flask, but it's manageable.
+
+## MySQL vs SQLite — Comparison
+
+### SQLite
+
+- No setup needed — just a single file, which is why I used it in Cycle 1
+- Good for prototyping and testing quickly
+- Doesn't handle multiple users writing to the database at the same time well
+- No user accounts or password protection at the database level
+- Not ideal for a multi-user web application
+
+### MySQL
+
+- Runs as a separate server, which means it can handle multiple connections at once
+- Has proper user accounts and access control
+- Widely used in production web applications
+- Supports full relational features like foreign keys, joins, and indexing
+- Needs installation and setup, which adds some complexity
+
+### Why MySQL for RouteMate
+
+RouteMate will have multiple users creating accounts, posting rides, and booking seats — potentially at the same time. SQLite would struggle with that. MySQL handles concurrent access properly and gives me a real database setup that mirrors how the app would work in production. The extra setup is worth it.
+
+## Conclusion
+
+Based on this evaluation, I'm moving forward with **FastAPI + MySQL + SQLAlchemy** for Cycle 2. FastAPI gives better validation and async support, MySQL handles multiple users properly, and SQLAlchemy keeps the database code clean and secure.
