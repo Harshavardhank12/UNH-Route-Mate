@@ -1,79 +1,16 @@
 # Project Outline: Routemate
 
-## Investigation Goal
+## 1. Introduction
 
-In this project, I am investigating how to design and implement a web-based commute-sharing platform for people who travel regularly between Manchester and Durham, New Hampshire. The goal is to explore how a structured, schedule-based ride-sharing system can provide a more reliable and cost-effective alternative to traditional ride-hailing services that depend on dynamic pricing and on-demand availability.
+The goal of this project is to design and build a web-based commute-sharing platform called Routemate for people who travel regularly between Manchester and Durham, New Hampshire. Many students at the University of New Hampshire live in Manchester but work or attend classes at the Durham campus, and currently the main options for getting there are either driving your own car or using ride-hailing services like Uber or Lyft. The problem with ride-hailing is that it gets expensive fast, especially when you're making the same trip two or three times a week on a student budget. Public transit options like Wildcat Transit are limited and don't serve the Manchester area well.
 
-More specifically, I am investigating:
-
-- How to build a system that allows users to list rides based on fixed routes and schedules.
-- How to enable users to search and join existing rides.
-- How a structured commute-sharing system can improve coordination for daily commuters such as students, university staff, and office workers.
+Routemate investigates whether a structured, schedule-based ride-sharing system can offer a more reliable and affordable alternative. Instead of matching strangers in real-time like Uber does, the idea is simple people who are already driving between Manchester and Durham post their ride timings, and others who need a ride can browse and book a seat. The project explores how to build this kind of system from scratch as a web application, covering everything from user accounts and authentication to ride posting and seat booking.
 
 
-## Project Objectives
+## 2. Objectives
 
-To support the main goal of the project, the following objectives are defined:
+The first objective is to design a clean system architecture that separates the backend logic, database, and frontend into organized layers that are easy to build on over time. This includes defining the database schema to support users, rides, and bookings, and setting up the backend framework to handle form submissions and page rendering.
 
-- Design a clear system architecture for a web-based commute-sharing platform.
-- Create a database structure that supports ride listings, users, and schedule-based matching.
-- Develop a working prototype using Python and Flask.
-- Implement core features that allow users to create and search for rides.
-- Evaluate whether the system effectively addresses cost and availability limitations compared to traditional ride-hailing services.
+The second objective is to implement the core features that make the platform usable user registration and login with secure password handling, the ability for drivers to post rides with date, time, direction, and available seats, and the ability for riders to browse available rides and book a seat. These features together form the minimum needed to demonstrate that the concept works.
 
-Each objective is achievable within the semester timeline and directly supports the overall investigation.
-
-
-## Methodology
-
-The project will be completed in structured phases.
-
-### Phase 1: Planning and Design
-- Finalize system scope and requirements.
-- Design the database schema.
-- Define application architecture.
-
-### Phase 2: Implementation
-- Develop the backend using Python and Flask.
-- Use SQLite as the database to manage user and ride information.
-- Implement ride creation, ride search, and basic matching logic.
-
-### Phase 3: Testing and Refinement
-- Conduct functional testing to ensure correct system behavior.
-- Refine logic and improve reliability where needed.
-
-### Tools and Technologies
-- Python  
-- Flask  
-- SQLite  
-- GitHub for version control and workflow management  
-
-Development will progress gradually through each review cycle, making sure that every phase builds logically on earlier work
-
-## Expected Results
-
-The result of my study is the implementation of a functional web-based prototype called **Routemate** that demonstrates schedule-based commute sharing for fixed routes.
-
-The expected outcomes include:
-
-- A working web application that allows users to post and search for commute rides.
-- A structured database design that supports ride coordination.
-- A demonstration of computing principles such as system design, database modeling, and web development applied to a real-world commuting problem.
-- Documentation of system design decisions and development process.
-
-The project will show how a focused commute-sharing system can provide a practical alternative for regular travelers.
-
-
-##  Evaluation Plan
-
-The success of the project will be evaluated based on both functionality and alignment with the original objectives.
-
-Evaluation will include:
-
-- Functional testing to verify that users can successfully create and search for rides.
-- Verification that matching logic works correctly for fixed routes and schedules.
-- Comparison of the designed solution with the initial problem statement to ensure that the core limitations of ride-hailing services are addressed.
-- Review of whether the system remains within the defined scope and is feasible within the semester timeline.
-
-At this stage, evaluation focuses on system correctness, logical design, and alignment with project goals rather than large-scale deployment or performance benchmarking.
-
+The third objective is to evaluate whether this system actually addresses the problems it set out to solve. Specifically, does it provide a practical way for regular commuters to coordinate rides without relying on expensive or unreliable alternatives? This evaluation will be based on whether the system functions correctly and whether the design decisions hold up under the project's requirements.
