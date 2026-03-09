@@ -1,12 +1,44 @@
-from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse
+from fastapi import FastAPI, Request, Form, Depends
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
+from sqlalchemy.orm import Session
+from database import SessionLocal, init_db
+from models.user import User
+from utils.auth import hash_password, verify_password, create_access_token, decode_access_token
+from typing import Optional
 
 app = FastAPI()
 
 app.mount("/static", StaticFiles(directory="static"), name="static")
 templates = Jinja2Templates(directory="templates")
+
+
+# Create tables on startup
+@app.on_event("startup")
+def on_startup():
+    init_db()
+
+
+# Database dependency
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
+
+
+# Get logged-in user from cookie
+def get_current_user(request: Request, db: Session = Depends(get_db)) -> Optional[User]:
+    token = request.cookies.get("access_token")
+    if not token:
+        return None
+    payload = decode_access_token(token)
+    if not payload:
+        return None
+    user = db.query(User).filter(User.id == int(payload.get("sub"))).first()
+    return user
 
 
 @app.get("/", response_class=HTMLResponse)
@@ -18,6 +50,85 @@ def home(request: Request):
 def register_page(request: Request):
     return templates.TemplateResponse("register.html", {"request": request})
 
+
 @app.get("/login", response_class=HTMLResponse)
 def login_page(request: Request):
     return templates.TemplateResponse("login.html", {"request": request})
+
+
+@app.post("/register")
+def register(
+    full_name: str = Form(...),
+    email: str = Form(...),
+    phone: str = Form(""),
+    password: str = Form(...),
+    is_driver: Optional[str] = Form(None),
+    car_model: str = Form(""),
+    car_color: str = Form(""),
+    license_plate: str = Form(""),
+    db: Session = Depends(get_db),
+):
+    # Check if email already exists
+    existing = db.query(User).filter(User.email == email).first()
+    if existing:
+        return templates.TemplateResponse("register.html", {
+            "request": {},
+            "error": "Email already registered"
+        })
+
+    user = User(
+        full_name=full_name,
+        email=email,
+        phone=phone or None,
+        hashed_password=hash_password(password),
+        is_driver=is_driver == "on",
+        car_model=car_model or None,
+        car_color=car_color or None,
+        license_plate=license_plate or None,
+    )
+    db.add(user)
+    db.commit()
+    db.refresh(user)
+
+    # Auto-login after registration
+    token = create_access_token({"sub": str(user.id)})
+    response = RedirectResponse(url="/dashboard", status_code=303)
+    response.set_cookie(key="access_token", value=token, httponly=True)
+    return response
+
+
+@app.post("/login")
+def login(
+    email: str = Form(...),
+    password: str = Form(...),
+    db: Session = Depends(get_db),
+):
+    user = db.query(User).filter(User.email == email).first()
+    if not user or not verify_password(password, user.hashed_password):
+        return templates.TemplateResponse("login.html", {
+            "request": {},
+            "error": "Invalid email or password"
+        })
+
+    token = create_access_token({"sub": str(user.id)})
+    response = RedirectResponse(url="/dashboard", status_code=303)
+    response.set_cookie(key="access_token", value=token, httponly=True)
+    return response
+
+
+@app.get("/logout")
+def logout():
+    response = RedirectResponse(url="/", status_code=303)
+    response.delete_cookie("access_token")
+    return response
+
+
+@app.get("/dashboard", response_class=HTMLResponse)
+def dashboard(request: Request, db: Session = Depends(get_db)):
+    user = get_current_user(request, db)
+    if not user:
+        return RedirectResponse(url="/login")
+    return templates.TemplateResponse("dashboard.html", {
+        "request": request,
+        "user": user
+    })
