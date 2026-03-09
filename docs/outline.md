@@ -22,3 +22,16 @@ The project started with a basic prototype built using Flask and SQLite in Revie
 The first phase covered planning, initial prototyping, and technology selection. The current phase focuses on setting up the new stack, building user authentication, and creating the landing page with signup and login functionality. The next phases will cover ride posting and browsing, seat booking, a user dashboard, and finally testing and refinement. Each phase builds on the previous one, and the project outline will be updated as things evolve.
 
 The tools being used are Python, FastAPI, MySQL, SQLAlchemy, Jinja2, and standard web technologies (HTML, CSS, JavaScript). GitHub is used for version control, issue tracking, and the branching workflow required for each review cycle.
+
+## 4. Expected Results
+
+The main result of this project will be a working web application where drivers can post rides between Manchester and Durham with details like date, time, direction, and available seats, and riders can browse those rides and book a seat. The system will include user registration and login with secure password hashing and session management, so each user has their own account and can manage their rides or bookings.
+
+Beyond the application itself, the project will produce documentation of the design decisions made along the way — including why the tech stack was changed from Flask + SQLite to FastAPI + MySQL, how the database schema was structured, and how authentication was implemented. The goal is not a production-ready app but a functional prototype that clearly demonstrates the core concept of schedule-based commute sharing and shows that the system design is sound.
+
+
+## 5. Evaluation
+
+The project will be evaluated primarily through functional testing verifying that each feature works as intended. This includes testing that users can register and log in, that drivers can post rides, that riders can browse and book seats, and that seat counts update correctly when bookings are made or cancelled. Each feature will be tested manually by walking through the user flow and checking that the database reflects the correct state after each action.
+
+Beyond functional correctness, the project will be evaluated against its original objectives. Does the system provide a practical way for commuters to coordinate rides? Is the architecture clean and maintainable? Are the design decisions justified and documented? The evaluation focuses on system correctness, logical design, and alignment with the project goals rather than scalability or performance benchmarking, since the scope is a working prototype and not a deployed production system.
