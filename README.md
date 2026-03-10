@@ -1,25 +1,54 @@
-# Routemate – Backend Prototype
+# Routemate — Backend Prototype
 
-This repository contains the initial backend prototype for Routemate, a fixed-route commute-sharing application between Manchester and Durham, New Hampshire. The purpose of this prototype is to validate the technical feasibility of using Flask and SQLite within the defined project scope. It is intentionally minimal and does not include full application features.
+This repository contains the working prototype for Routemate, a fixed-route commute-sharing application for travelers between Manchester and Durham, New Hampshire.
 
 ## Current Functionality
 
-- Basic Flask application setup
-- Root endpoint (`/`) to confirm the server is running
-- SQLite database connection
-- Test endpoint (`/db-test`) to validate database connectivity
+- FastAPI backend with MySQL database connection
+- User registration with driver/rider distinction
+- Login and logout with JWT cookie-based authentication
+- Password hashing using bcrypt
+- Landing page with project overview
+- Signup and login pages with form validation
+- Basic dashboard page after login
 
-## How to Run the Application
+## Tech Stack
 
-1. Create a virtual environment: `python -m venv venv`
-2. Activate it:
-   - Windows: `venv\Scripts\activate`
-   - macOS: `source venv/bin/activate`
-2. Install dependencies: `pip install -r requirements.txt`
-3. Run the application: `python app.py`
-4. Open a browser and visit: `http://127.0.0.1:5000/` 
-5. To test database connectivity: `http://127.0.0.1:5000/db-test` 
+- Python
+- FastAPI
+- MySQL
+- SQLAlchemy ORM
+- Jinja2 Templates
+- HTML / CSS / JavaScript
 
+## How to Run
 
-## Note
-This prototype is an initial step to confirm that the backend works correctly. Additional features such as ride creation, search, and matching logic will be implemented in later review cycles.
+1. Install dependencies:
+```
+   pip install -r requirements.txt
+```
+
+2. Make sure MySQL is running and create the database:
+```sql
+   CREATE DATABASE routemate;
+```
+
+3. Update the password in `database.py` with your MySQL root password.
+
+4. Start the server:
+```
+   uvicorn app:app --reload
+```
+
+5. Open `http://127.0.0.1:8000` in your browser.
+
+## Project Structure
+```
+├── docs/                  # Project documentation
+├── models/                # SQLAlchemy database models
+├── static/css/            # Stylesheets
+├── templates/             # Jinja2 HTML templates
+├── utils/                 # Auth helpers (hashing, JWT)
+├── app.py                 # FastAPI application
+├── database.py            # Database connection
+└── requirements.txt       # Python dependencies
