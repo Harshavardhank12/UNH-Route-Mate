@@ -1,79 +1,37 @@
 # Project Outline: Routemate
 
-## Investigation Goal
+## 1. Introduction
 
-In this project, I am investigating how to design and implement a web-based commute-sharing platform for people who travel regularly between Manchester and Durham, New Hampshire. The goal is to explore how a structured, schedule-based ride-sharing system can provide a more reliable and cost-effective alternative to traditional ride-hailing services that depend on dynamic pricing and on-demand availability.
+The goal of this project is to design and build a web-based commute-sharing platform called Routemate for people who travel regularly between Manchester and Durham, New Hampshire. Many students at the University of New Hampshire live in Manchester but work or attend classes at the Durham campus, and currently the main options for getting there are either driving your own car or using ride-hailing services like Uber or Lyft. The problem with ride-hailing is that it gets expensive fast, especially when you're making the same trip two or three times a week on a student budget. Public transit options like Wildcat Transit are limited and don't serve the Manchester area well.
 
-More specifically, I am investigating:
-
-- How to build a system that allows users to list rides based on fixed routes and schedules.
-- How to enable users to search and join existing rides.
-- How a structured commute-sharing system can improve coordination for daily commuters such as students, university staff, and office workers.
+Routemate investigates whether a structured, schedule-based ride-sharing system can offer a more reliable and affordable alternative. Instead of matching strangers in real-time like Uber does, the idea is simple people who are already driving between Manchester and Durham post their ride timings, and others who need a ride can browse and book a seat. The project explores how to build this kind of system from scratch as a web application, covering everything from user accounts and authentication to ride posting and seat booking.
 
 
-## Project Objectives
+## 2. Objectives
 
-To support the main goal of the project, the following objectives are defined:
+The first objective is to design a clean system architecture that separates the backend logic, database, and frontend into organized layers that are easy to build on over time. This includes defining the database schema to support users, rides, and bookings, and setting up the backend framework to handle form submissions and page rendering.
 
-- Design a clear system architecture for a web-based commute-sharing platform.
-- Create a database structure that supports ride listings, users, and schedule-based matching.
-- Develop a working prototype using Python and Flask.
-- Implement core features that allow users to create and search for rides.
-- Evaluate whether the system effectively addresses cost and availability limitations compared to traditional ride-hailing services.
+The second objective is to implement the core features that make the platform usable user registration and login with secure password handling, the ability for drivers to post rides with date, time, direction, and available seats, and the ability for riders to browse available rides and book a seat. These features together form the minimum needed to demonstrate that the concept works.
 
-Each objective is achievable within the semester timeline and directly supports the overall investigation.
+The third objective is to evaluate whether this system actually addresses the problems it set out to solve. Specifically, does it provide a practical way for regular commuters to coordinate rides without relying on expensive or unreliable alternatives? This evaluation will be based on whether the system functions correctly and whether the design decisions hold up under the project's requirements.
 
+## 3. Approach
 
-## Methodology
+The project started with a basic prototype built using Flask and SQLite in Review Cycle 1, which was enough to confirm that the server could run and connect to a database. After working with that prototype, I found some limitations SQLite doesn't handle multiple users well and Flask requires a lot of manual setup for things like input validation and authentication. Based on that experience, I decided to migrate to FastAPI for the backend, MySQL for the database, and SQLAlchemy as the ORM layer. FastAPI provides built-in request validation and async support, MySQL handles concurrent connections properly, and SQLAlchemy lets me work with the database using Python classes instead of writing raw SQL. The frontend uses Jinja2 templates rendered server-side with HTML, CSS, and JavaScript.
 
-The project will be completed in structured phases.
+The first phase covered planning, initial prototyping, and technology selection. The current phase focuses on setting up the new stack, building user authentication, and creating the landing page with signup and login functionality. The next phases will cover ride posting and browsing, seat booking, a user dashboard, and finally testing and refinement. Each phase builds on the previous one, and the project outline will be updated as things evolve.
 
-### Phase 1: Planning and Design
-- Finalize system scope and requirements.
-- Design the database schema.
-- Define application architecture.
+The tools being used are Python, FastAPI, MySQL, SQLAlchemy, Jinja2, and standard web technologies (HTML, CSS, JavaScript). GitHub is used for version control, issue tracking, and the branching workflow required for each review cycle.
 
-### Phase 2: Implementation
-- Develop the backend using Python and Flask.
-- Use SQLite as the database to manage user and ride information.
-- Implement ride creation, ride search, and basic matching logic.
+## 4. Expected Results
 
-### Phase 3: Testing and Refinement
-- Conduct functional testing to ensure correct system behavior.
-- Refine logic and improve reliability where needed.
+The main result of this project will be a working web application where drivers can post rides between Manchester and Durham with details like date, time, direction, and available seats, and riders can browse those rides and book a seat. The system will include user registration and login with secure password hashing and session management, so each user has their own account and can manage their rides or bookings.
 
-### Tools and Technologies
-- Python  
-- Flask  
-- SQLite  
-- GitHub for version control and workflow management  
-
-Development will progress gradually through each review cycle, making sure that every phase builds logically on earlier work
-
-## Expected Results
-
-The result of my study is the implementation of a functional web-based prototype called **Routemate** that demonstrates schedule-based commute sharing for fixed routes.
-
-The expected outcomes include:
-
-- A working web application that allows users to post and search for commute rides.
-- A structured database design that supports ride coordination.
-- A demonstration of computing principles such as system design, database modeling, and web development applied to a real-world commuting problem.
-- Documentation of system design decisions and development process.
-
-The project will show how a focused commute-sharing system can provide a practical alternative for regular travelers.
+Beyond the application itself, the project will produce documentation of the design decisions made along the way — including why the tech stack was changed from Flask + SQLite to FastAPI + MySQL, how the database schema was structured, and how authentication was implemented. The goal is not a production-ready app but a functional prototype that clearly demonstrates the core concept of schedule-based commute sharing and shows that the system design is sound.
 
 
-##  Evaluation Plan
+## 5. Evaluation
 
-The success of the project will be evaluated based on both functionality and alignment with the original objectives.
+The project will be evaluated primarily through functional testing verifying that each feature works as intended. This includes testing that users can register and log in, that drivers can post rides, that riders can browse and book seats, and that seat counts update correctly when bookings are made or cancelled. Each feature will be tested manually by walking through the user flow and checking that the database reflects the correct state after each action.
 
-Evaluation will include:
-
-- Functional testing to verify that users can successfully create and search for rides.
-- Verification that matching logic works correctly for fixed routes and schedules.
-- Comparison of the designed solution with the initial problem statement to ensure that the core limitations of ride-hailing services are addressed.
-- Review of whether the system remains within the defined scope and is feasible within the semester timeline.
-
-At this stage, evaluation focuses on system correctness, logical design, and alignment with project goals rather than large-scale deployment or performance benchmarking.
-
+Beyond functional correctness, the project will be evaluated against its original objectives. Does the system provide a practical way for commuters to coordinate rides? Is the architecture clean and maintainable? Are the design decisions justified and documented? The evaluation focuses on system correctness, logical design, and alignment with the project goals rather than scalability or performance benchmarking, since the scope is a working prototype and not a deployed production system.
