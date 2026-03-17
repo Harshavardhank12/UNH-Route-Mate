@@ -23,3 +23,36 @@ A booking is when a rider reserves a seat on a ride. It needs to capture:
 - How many seats they booked
 - Status — confirmed or cancelled
 - Optional note to the driver
+
+## Table Relationships
+
+### How the tables connect
+
+- **User → Rides:** One user (driver) can post many rides. This is a one-to-many relationship. Each ride has a `driver_id` column that points back to the user who created it.
+- **User → Bookings:** One user (rider) can make many bookings. Also one-to-many. Each booking has a `rider_id` column pointing to the user who booked it.
+- **Ride → Bookings:** One ride can have many bookings. Each booking has a `ride_id` column pointing to which ride it's for.
+
+So a Booking sits in the middle — it connects a rider to a ride. And a ride connects back to the driver who posted it.
+
+### Foreign Keys
+
+- `rides.driver_id` → references `users.id`
+- `bookings.ride_id` → references `rides.id`
+- `bookings.rider_id` → references `users.id`
+
+### What happens when something gets deleted?
+
+If a driver cancels a ride, all the bookings for that ride should also get cancelled. SQLAlchemy handles this with cascade delete — when a ride is removed, it automatically removes the connected bookings too. Same idea if a user account gets deleted — their rides and bookings should go with it.
+
+### Seat Count Logic
+
+When a rider books a seat:
+1. Check if the ride has enough available seats
+2. Create the booking record
+3. Reduce `available_seats` on the ride
+4. If `available_seats` hits 0, change the ride status to "full"
+
+When a rider cancels:
+1. Mark the booking as cancelled
+2. Add the seats back to `available_seats`
+3. If the ride was "full", change it back to "active"
