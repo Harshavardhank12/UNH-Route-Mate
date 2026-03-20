@@ -56,3 +56,15 @@ When a rider cancels:
 1. Mark the booking as cancelled
 2. Add the seats back to `available_seats`
 3. If the ride was "full", change it back to "active"
+
+## SQLAlchemy Implementation Plan
+
+In SQLAlchemy, these relationships are set up using `ForeignKey` for the column-level link and `relationship()` for the Python-level access. For example, if I have a Ride object, I can access `ride.driver` to get the user who posted it, and `ride.bookings` to get all the bookings for that ride. This works the other way too from a User object I can access `user.rides_offered` to get all rides they posted.
+
+I'll also use `back_populates` to make the relationship work in both directions. So when I define the relationship on the Ride model pointing to User, I also define one on User pointing back to Ride. SQLAlchemy keeps them in sync automatically.
+
+For cascade deletes, I'll add `cascade="all, delete-orphan"` to the relationship definition. This tells SQLAlchemy that if a ride gets deleted, all its bookings should be deleted too.
+
+## Summary
+
+The database will have three tables users, rides, and bookings. Users connect to rides through `driver_id`, and bookings sit in the middle connecting a rider to a ride. The seat count logic will be handled in the application code when creating or cancelling bookings. This schema should cover everything RouteMate needs for the core ride-sharing functionality.
