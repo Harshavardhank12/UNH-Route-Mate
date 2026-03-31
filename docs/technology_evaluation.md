@@ -103,3 +103,77 @@ By restricting the system to a defined commuting corridor and limiting functiona
 The selected technology stack — Flask for backend development and SQLite for data storage — provides a practical and manageable foundation for building Routemate. These technologies support rapid development, clear architectural design, and controlled complexity, making them well-suited for a master’s-level feasibility study and prototype implementation.
 
 Overall, the proposed system is technically realistic within the semester timeline and appropriately scoped for structured academic development.
+
+----------------------------------------------------------------------------------------------------------------------
+----------------------------------------------------------------------------------------------------------------------
+
+
+## Cycle 2 — changing the Stack
+
+In Review Cycle 1, I built a basic prototype of RouteMate using Flask and SQLite. It was enough to prove that the server runs and can connect to a database, but as I start building real features like user accounts and ride management, I need to evaluate whether that stack is the right choice going forward.
+
+### Why Move Away from Flask + SQLite?
+
+- SQLite stores everything in a single file. It works fine for one person testing locally, but it doesn't handle multiple users reading and writing at the same time very well.
+- SQLite has no concept of user accounts or passwords at the database level — anyone with access to the file can read everything.
+- Flask works, but I've been reading about FastAPI and it seems to offer some things that would help as the project grows — like automatic input validation and built-in API documentation.
+
+### What I'm Evaluating
+
+1. **FastAPI vs Flask** —  How FastAPI handles form submissions, Jinja2 templating, and authentication compared to Flask, since RouteMate is a server-rendered app and not just an API.
+2. **MySQL vs SQLite** — Whether MySQL is a better fit for RouteMate as it needs to handle multiple users, store passwords securely, and support proper relational data like users, rides, and bookings.
+3. **SQLAlchemy as ORM** — The benefits of using SQLAlchemy to manage database operations instead of writing raw SQL, especially for keeping the code clean and preventing security issues like SQL injection
+
+## Flask vs FastAPI — Comparison
+
+### Flask
+
+- Has been around since 2010, huge community and tons of tutorials available
+- Very minimal by default you add extensions for everything (forms, auth, validation)
+- Handles Jinja2 templates natively since it's built on top of the Jinja2 project
+- No built-in input validation, I'd need something like WTForms to validate form data
+- Synchronous by default, which is fine for a small app but could be limiting later
+
+### FastAPI
+
+- Newer framework (released 2018), built on top of Starlette and Pydantic
+- Has built-in request validation through Pydantic if I define what a request should look like, FastAPI automatically rejects bad input
+- Generates interactive API documentation automatically at `/docs` which is helpful for testing
+- Supports async out of the box, which could help if multiple users are booking rides at the same time
+- Jinja2 templates are supported but need manual setup it's not as plug-and-play as Flask for server-rendered pages
+
+### Why I'm Going with FastAPI
+
+For RouteMate, the main reasons are:
+- Built-in validation saves me from writing a lot of manual checks on form data
+- Auto-generated docs make it easier to test and demo the API during reviews
+- Async support is a nice safety net as the app grows
+- The learning experience is more relevant since FastAPI is widely used in the industry right now
+
+The one tradeoff is that form handling and templates need a bit more setup compared to Flask, but it's manageable.
+
+## MySQL vs SQLite — Comparison
+
+### SQLite
+
+- No setup needed — just a single file, which is why I used it in Cycle 1
+- Good for prototyping and testing quickly
+- Doesn't handle multiple users writing to the database at the same time well
+- No user accounts or password protection at the database level
+- Not ideal for a multi-user web application
+
+### MySQL
+
+- Runs as a separate server, which means it can handle multiple connections at once
+- Has proper user accounts and access control
+- Widely used in production web applications
+- Supports full relational features like foreign keys, joins, and indexing
+- Needs installation and setup, which adds some complexity
+
+### Why MySQL for RouteMate
+
+RouteMate will have multiple users creating accounts, posting rides, and booking seats — potentially at the same time. SQLite would struggle with that. MySQL handles concurrent access properly and gives me a real database setup that mirrors how the app would work in production. The extra setup is worth it.
+
+## Conclusion
+
+Based on this evaluation, I'm moving forward with **FastAPI + MySQL + SQLAlchemy** for Cycle 2. FastAPI gives better validation and async support, MySQL handles multiple users properly, and SQLAlchemy keeps the database code clean and secure.
