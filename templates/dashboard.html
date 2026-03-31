@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard — RouteMate</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="brand">RouteMate</a>
+            <div class="nav-links">
+                <a href="/logout" class="btn btn-outline">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="auth-page">
+        <div class="auth-card" style="text-align:center;">
+            <h1>Hey, {{ user.full_name.split(' ')[0] }}!</h1>
+            <p class="auth-subtitle">Welcome to RouteMate</p>
+            <p style="color:#6c757d; margin-top:1rem;">
+                {% if user.is_driver %}
+                    You're registered as a driver. Ride posting coming soon.
+                {% else %}
+                    Browse available rides between Manchester and Durham. Coming soon.
+                {% endif %}
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>
