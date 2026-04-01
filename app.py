@@ -5,6 +5,8 @@ from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
 from database import SessionLocal, init_db
 from models.user import User
+from models.ride import Ride
+from datetime import datetime
 from utils.auth import hash_password, verify_password, create_access_token, decode_access_token
 from typing import Optional
 
@@ -132,3 +134,43 @@ def dashboard(request: Request, db: Session = Depends(get_db)):
         "request": request,
         "user": user
     })
+
+@app.get("/post-ride", response_class=HTMLResponse)
+def post_ride_page(request: Request, db: Session = Depends(get_db)):
+    user = get_current_user(request, db)
+    if not user or not user.is_driver:
+        return RedirectResponse(url="/dashboard")
+    return templates.TemplateResponse("post_ride.html", {"request": request, "user": user})
+
+
+@app.post("/post-ride")
+def create_ride(
+    direction: str = Form(...),
+    ride_date: str = Form(...),
+    departure_time: str = Form(...),
+    total_seats: int = Form(3),
+    pickup_note: str = Form(""),
+    dropoff_note: str = Form(""),
+    price_per_seat: float = Form(0),
+    request: Request = None,
+    db: Session = Depends(get_db),
+):
+    user = get_current_user(request, db)
+    if not user or not user.is_driver:
+        return RedirectResponse(url="/dashboard")
+
+    ride = Ride(
+        driver_id=user.id,
+        direction=direction,
+        ride_date=datetime.strptime(ride_date, "%Y-%m-%d").date(),
+        departure_time=datetime.strptime(departure_time, "%H:%M").time(),
+        total_seats=total_seats,
+        available_seats=total_seats,
+        pickup_note=pickup_note or None,
+        dropoff_note=dropoff_note or None,
+        price_per_seat=int(price_per_seat * 100),
+        status="active",
+    )
+    db.add(ride)
+    db.commit()
+    return RedirectResponse(url="/dashboard", status_code=303)
