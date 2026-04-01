@@ -1,4 +1,5 @@
 from sqlalchemy import Column, Integer, String, ForeignKey, DateTime
+from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 from database import Base
 
@@ -13,3 +14,6 @@ class Booking(Base):
     status = Column(String(20), default="confirmed")
     note = Column(String(255), nullable=True)
     created_at = Column(DateTime, server_default=func.now())
+
+    ride = relationship("Ride", back_populates="bookings")
+    rider = relationship("User", back_populates="bookings")
