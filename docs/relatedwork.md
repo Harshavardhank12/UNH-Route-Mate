@@ -11,3 +11,7 @@ There are several carpooling apps that try to connect drivers with riders going 
 "Waze Carpool" was another option that matched commuters going the same direction, but it was shut down in 2022 when Google decided to discontinue it. "Scoop" is similar, it focuses on corporate commuters in big metro areas like San Francisco and matches riders with drivers heading to the same office park. None of these platforms are built for a college student trying to get from Manchester to Durham twice a week.
 
 The common theme with these apps is that they either target long-distance travel, big cities, or corporate commutes. A short, fixed route between two small New Hampshire towns isn't on their radar.
+
+## University Transit
+
+UNH operates Wildcat Transit, a bus service that connects the Durham campus with a few surrounding towns. It's free for students and runs on a fixed schedule, which sounds like it should solve the problem. But the routes mostly serve areas close to Durham — like Dover, Newmarket, and Portsmouth. There's no direct Wildcat Transit route that connects Manchester to Durham. A student living in Manchester would have to figure out a combination of city buses and transfers, which isn't realistic for a regular commute especially with early morning or evening shifts.
