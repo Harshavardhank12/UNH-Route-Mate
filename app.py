@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 from database import SessionLocal, init_db
 from models.user import User
 from models.ride import Ride
-from datetime import datetime
+from datetime import datetime, date
 from utils.auth import hash_password, verify_password, create_access_token, decode_access_token
 from typing import Optional
 
@@ -174,3 +174,51 @@ def create_ride(
     db.add(ride)
     db.commit()
     return RedirectResponse(url="/dashboard", status_code=303)
+
+
+@app.get("/browse", response_class=HTMLResponse)
+def browse_rides(
+    request: Request,
+    direction: str = "all",
+    ride_date: str = "",
+    db: Session = Depends(get_db),
+):
+    user = get_current_user(request, db)
+    if not user:
+        return RedirectResponse(url="/login")
+
+    today = date.today()
+    query = db.query(Ride).filter(Ride.ride_date >= today, Ride.status == "active")
+
+    if direction and direction != "all":
+        query = query.filter(Ride.direction == direction)
+    if ride_date:
+        query = query.filter(Ride.ride_date == date.fromisoformat(ride_date))
+
+    rides = query.order_by(Ride.ride_date, Ride.departure_time).all()
+
+    # Add driver name to each ride
+    rides_with_info = []
+    for ride in rides:
+        driver = db.query(User).filter(User.id == ride.driver_id).first()
+        rides_with_info.append({
+            "id": ride.id,
+            "driver_id": ride.driver_id,
+            "driver_name": driver.full_name if driver else "Unknown",
+            "direction": ride.direction,
+            "ride_date": ride.ride_date,
+            "departure_time": ride.departure_time,
+            "available_seats": ride.available_seats,
+            "pickup_note": ride.pickup_note,
+            "dropoff_note": ride.dropoff_note,
+            "price_per_seat": ride.price_per_seat,
+            "status": ride.status,
+        })
+
+    return templates.TemplateResponse("browse_rides.html", {
+        "request": request,
+        "user": user,
+        "rides": rides_with_info,
+        "filter_direction": direction,
+        "filter_date": ride_date,
+    })
