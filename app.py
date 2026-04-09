@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from database import SessionLocal, init_db
 from models.user import User
 from models.ride import Ride
+from models.booking import Booking
 from datetime import datetime, date
 from utils.auth import hash_password, verify_password, create_access_token, decode_access_token
 from typing import Optional
@@ -221,4 +222,106 @@ def browse_rides(
         "rides": rides_with_info,
         "filter_direction": direction,
         "filter_date": ride_date,
+    })
+
+
+@app.post("/book-ride")
+def book_ride(
+    ride_id: int = Form(...),
+    request: Request = None,
+    db: Session = Depends(get_db),
+):
+    user = get_current_user(request, db)
+    if not user:
+        return RedirectResponse(url="/login")
+
+    ride = db.query(Ride).filter(Ride.id == ride_id).first()
+    if not ride or ride.status != "active" or ride.available_seats < 1:
+        return RedirectResponse(url="/browse", status_code=303)
+
+    # Can't book your own ride
+    if ride.driver_id == user.id:
+        return RedirectResponse(url="/browse", status_code=303)
+
+    # Check if already booked
+    existing = db.query(Booking).filter(
+        Booking.ride_id == ride_id,
+        Booking.rider_id == user.id,
+        Booking.status == "confirmed"
+    ).first()
+    if existing:
+        return RedirectResponse(url="/browse", status_code=303)
+
+    # Create booking
+    booking = Booking(
+        ride_id=ride_id,
+        rider_id=user.id,
+        seats_booked=1,
+        status="confirmed",
+    )
+    ride.available_seats -= 1
+    if ride.available_seats <= 0:
+        ride.status = "full"
+
+    db.add(booking)
+    db.commit()
+    return RedirectResponse(url="/my-bookings", status_code=303)
+
+
+@app.post("/cancel-booking")
+def cancel_booking(
+    booking_id: int = Form(...),
+    request: Request = None,
+    db: Session = Depends(get_db),
+):
+    user = get_current_user(request, db)
+    if not user:
+        return RedirectResponse(url="/login")
+
+    booking = db.query(Booking).filter(
+        Booking.id == booking_id,
+        Booking.rider_id == user.id
+    ).first()
+    if not booking:
+        return RedirectResponse(url="/my-bookings", status_code=303)
+
+    booking.status = "cancelled"
+
+    # Restore seat on ride
+    ride = db.query(Ride).filter(Ride.id == booking.ride_id).first()
+    if ride:
+        ride.available_seats += 1
+        if ride.status == "full":
+            ride.status = "active"
+
+    db.commit()
+    return RedirectResponse(url="/my-bookings", status_code=303)
+
+
+@app.get("/my-bookings", response_class=HTMLResponse)
+def my_bookings(request: Request, db: Session = Depends(get_db)):
+    user = get_current_user(request, db)
+    if not user:
+        return RedirectResponse(url="/login")
+
+    bookings = db.query(Booking).filter(Booking.rider_id == user.id).order_by(Booking.created_at.desc()).all()
+
+    bookings_with_info = []
+    for booking in bookings:
+        ride = db.query(Ride).filter(Ride.id == booking.ride_id).first()
+        driver = db.query(User).filter(User.id == ride.driver_id).first() if ride else None
+        bookings_with_info.append({
+            "id": booking.id,
+            "ride_date": ride.ride_date if ride else None,
+            "departure_time": ride.departure_time if ride else None,
+            "direction": ride.direction if ride else None,
+            "driver_name": driver.full_name if driver else "Unknown",
+            "seats_booked": booking.seats_booked,
+            "status": booking.status,
+        })
+
+    return templates.TemplateResponse("my_bookings.html", {
+        "request": request,
+        "user": user,
+        "bookings": bookings_with_info,
     })
