@@ -12,22 +12,59 @@
         <div class="navbar-inner">
             <a href="/" class="brand">RouteMate</a>
             <div class="nav-links">
+                <a href="/dashboard">Dashboard</a>
+                <a href="/browse">Find Rides</a>
+                {% if user.is_driver %}
+                    <a href="/post-ride">Post Ride</a>
+                {% endif %}
+                <a href="/my-bookings">My Bookings</a>
                 <a href="/logout" class="btn btn-outline">Logout</a>
             </div>
         </div>
     </nav>
 
-    <div class="auth-page">
-        <div class="auth-card" style="text-align:center;">
-            <h1>Hey, {{ user.full_name.split(' ')[0] }}!</h1>
-            <p class="auth-subtitle">Welcome to RouteMate</p>
-            <p style="color:#6c757d; margin-top:1rem;">
+    <div class="auth-page" style="align-items:flex-start;padding-top:2rem;">
+        <div style="width:100%;max-width:800px;">
+            <h1 style="color:#1a3c40;margin-bottom:0.3rem;">Hey, {{ user.full_name.split(' ')[0] }}!</h1>
+            <p style="color:#6c757d;margin-bottom:1.5rem;">
                 {% if user.is_driver %}
-                    You're registered as a driver. Ride posting coming soon.
+                    You're registered as a driver. Post rides or browse what's available.
                 {% else %}
-                    Browse available rides between Manchester and Durham. Coming soon.
+                    Browse available rides between Manchester and Durham.
                 {% endif %}
             </p>
+
+            <div style="display:flex;gap:1rem;margin-bottom:2rem;flex-wrap:wrap;">
+                <a href="/browse" class="btn btn-gold">Find Rides</a>
+                {% if user.is_driver %}
+                    <a href="/post-ride" class="btn btn-outline" style="border-color:#1a3c40;">Post a Ride</a>
+                {% endif %}
+                <a href="/my-bookings" class="btn btn-outline" style="border-color:#1a3c40;">My Bookings</a>
+            </div>
+
+            {% if my_rides %}
+            <h2 style="color:#1a3c40;margin-bottom:1rem;font-size:1.2rem;">My Posted Rides</h2>
+            {% for ride in my_rides %}
+            <div style="background:white;padding:1.25rem;border-radius:12px;margin-bottom:1rem;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+                <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+                    <span style="background:rgba(26,60,64,0.08);color:#1a3c40;padding:4px 12px;border-radius:20px;font-size:0.8rem;font-weight:600;">
+                        {% if ride.direction == 'manchester_to_durham' %}
+                            Manchester → Durham
+                        {% else %}
+                            Durham → Manchester
+                        {% endif %}
+                    </span>
+                    <span style="font-size:0.8rem;font-weight:600;padding:4px 10px;border-radius:20px;background:#d4edda;color:#27ae60;">
+                        {{ ride.available_seats }} seat{{ 's' if ride.available_seats != 1 }} left
+                    </span>
+                </div>
+                <div style="margin:0.75rem 0;display:flex;gap:1.5rem;font-size:0.9rem;color:#495057;">
+                    <span>📅 {{ ride.ride_date }}</span>
+                    <span>🕐 {{ ride.departure_time }}</span>
+                </div>
+            </div>
+            {% endfor %}
+            {% endif %}
         </div>
     </div>
 

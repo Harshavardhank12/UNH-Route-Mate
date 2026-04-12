@@ -131,9 +131,17 @@ def dashboard(request: Request, db: Session = Depends(get_db)):
     user = get_current_user(request, db)
     if not user:
         return RedirectResponse(url="/login")
+    my_rides = []
+    if user.is_driver:
+        my_rides = db.query(Ride).filter(
+            Ride.driver_id == user.id,
+            Ride.status == "active"
+        ).order_by(Ride.ride_date).all()
+
     return templates.TemplateResponse("dashboard.html", {
         "request": request,
-        "user": user
+        "user": user,
+        "my_rides": my_rides,
     })
 
 @app.get("/post-ride", response_class=HTMLResponse)
