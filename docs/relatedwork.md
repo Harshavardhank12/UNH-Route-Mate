@@ -19,3 +19,11 @@ UNH operates Wildcat Transit, a bus service that connects the Durham campus with
 ## The Gap
 
 Each of these options falls short in a different way. Uber and Lyft are too expensive for regular use. BlaBlaCar and similar apps aren't designed for short local routes. Wildcat Transit doesn't reach Manchester. What's missing is a simple, community-based tool where people already making the Manchester-Durham drive can post their schedule, and others who need a ride can find them and book a seat. That's exactly what RouteMate is trying to be — not a replacement for Uber or a transit system, but a lightweight alternative built around a specific route that a lot of UNH-connected people travel regularly.
+
+## References
+
+1. Uber Technologies. "How Uber Works." https://www.uber.com/us/en/ride/how-it-works/
+2. Lyft. "How Lyft Works." https://www.lyft.com/rider
+3. BlaBlaCar. "About BlaBlaCar." https://www.blablacar.com/about-us
+4. Google. "Waze Carpool is shutting down." https://techcrunch.com/2022/08/26/googles-waze-shutting-down-its-carpool-service/
+5. UNH Transportation Services. "Wildcat Transit." https://www.unh.edu/transportation/wildcat-transit
