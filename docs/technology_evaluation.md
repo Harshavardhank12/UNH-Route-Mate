@@ -177,3 +177,41 @@ RouteMate will have multiple users creating accounts, posting rides, and booking
 ## Conclusion
 
 Based on this evaluation, I'm moving forward with **FastAPI + MySQL + SQLAlchemy** for Cycle 2. FastAPI gives better validation and async support, MySQL handles multiple users properly, and SQLAlchemy keeps the database code clean and secure.
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+## Cycle 3 — PostgreSQL vs MySQL Comparison
+
+I installed PostgreSQL and tested the application on it to validate my decision to use MySQL. Since the app uses SQLAlchemy as the ORM layer, the only change needed was the database connection URL in the `.env` file no Python code had to change at all.
+
+### Setup Experience
+
+- **MySQL:** I had already set it up in Cycle 2 using MySQL Workbench. The process was straightforward. install, set a root password, create the database, and connect. MySQL Workbench made it easy to run queries and check data visually.
+- **PostgreSQL:** Downloaded the installer from the official site, set a password during setup, and used `pgAdmin` to create the database. The setup took a bit longer since pgAdmin's interface was new to me and works differently from MySQL Workbench. I also had to install the `psycopg2-binary` Python driver separately, whereas PyMySQL for MySQL is pure Python and didn't need any extra system-level dependencies.
+
+### Running the App
+
+I changed the connection URL in `.env` from MySQL to PostgreSQL:
+
+- MySQL: `mysql+pymysql://root:password@localhost:3306/routemate`
+- PostgreSQL: `postgresql+psycopg2://postgres:password@localhost:5432/routemate`
+
+After switching, I started the server and SQLAlchemy automatically created all three tables (users, rides, bookings) in PostgreSQL. I registered a new user, logged in, and posted a ride everything worked exactly the same as it did with MySQL. This confirmed that SQLAlchemy fully abstracts the database layer.
+
+### Differences I Noticed
+
+- PostgreSQL required installing a compiled driver (`psycopg2-binary`) while MySQL worked with a pure Python driver (`pymysql`). This caused a minor compatibility issue with the bcrypt library that needed a version fix.
+- pgAdmin felt heavier and more complex compared to MySQL Workbench for basic tasks like running queries and checking table data.
+- PostgreSQL is stricter with certain data types and constraints, which can help catch bugs earlier but also adds some friction during development.
+- Both databases handled the same SQLAlchemy models and queries without any code changes.
+
+### Why I'm Staying with MySQL
+
+For RouteMate's current scope a commute-sharing prototype with users, rides, and bookings both databases work equally well. I'm sticking with MySQL because:
+
+1. It was already set up and working from Cycle 2, so switching would add complexity without a clear benefit.
+2. MySQL Workbench is simpler and quicker for basic development tasks like checking data.
+3. The app doesn't need PostgreSQL's advanced features like JSON columns or full-text search.
+4. The fact that switching was this easy proves that if the project ever needed PostgreSQL in the future, the migration would be minimal since SQLAlchemy handles the differences.
+
+The main takeaway from this comparison is that choosing an ORM like SQLAlchemy was a good decision. It made the database layer interchangeable with just a one-line config change.
