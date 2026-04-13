@@ -35,7 +35,7 @@
                                 Durham → Manchester
                             {% endif %}
                         </span>
-                        {% if booking.status == 'confirmed' %}
+                        {% if booking.status.lower() == 'confirmed' %}
                             <span style="background:#d4edda;color:#27ae60;padding:4px 10px;border-radius:20px;font-size:0.8rem;font-weight:600;">confirmed</span>
                         {% else %}
                             <span style="background:#f8d7da;color:#c0392b;padding:4px 10px;border-radius:20px;font-size:0.8rem;font-weight:600;">cancelled</span>

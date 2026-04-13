@@ -197,7 +197,7 @@ def browse_rides(
         return RedirectResponse(url="/login")
 
     today = date.today()
-    query = db.query(Ride).filter(Ride.ride_date >= today, Ride.status == "active")
+    query = db.query(Ride).filter(Ride.ride_date >= today, Ride.status == "ACTIVE")
 
     if direction and direction != "all":
         query = query.filter(Ride.direction == direction)
@@ -244,7 +244,7 @@ def book_ride(
         return RedirectResponse(url="/login")
 
     ride = db.query(Ride).filter(Ride.id == ride_id).first()
-    if not ride or ride.status != "active" or ride.available_seats < 1:
+    if not ride or ride.status.upper() != "ACTIVE" or ride.available_seats < 1:
         return RedirectResponse(url="/browse", status_code=303)
 
     # Can't book your own ride
