@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Post a Ride — RouteMate</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="brand">RouteMate</a>
+            <div class="nav-links">
+                <a href="/dashboard">Dashboard</a>
+                <a href="/browse">Find Rides</a>
+                <a href="/post-ride">Post Ride</a>
+                <a href="/logout" class="btn btn-outline">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="auth-page">
+        <div class="auth-card" style="max-width:520px;">
+            <h1>Post a Ride</h1>
+            <p class="auth-subtitle">Share your commute with fellow travelers</p>
+
+            <form method="POST" action="/post-ride">
+                <div class="form-group">
+                    <label class="form-label">Direction</label>
+                    <select name="direction" class="form-input" required>
+                        <option value="manchester_to_durham">Manchester → Durham</option>
+                        <option value="durham_to_manchester">Durham → Manchester</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Date</label>
+                    <input type="date" name="ride_date" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Departure Time</label>
+                    <input type="time" name="departure_time" class="form-input" required>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Available Seats</label>
+                    <select name="total_seats" class="form-input">
+                        <option value="1">1 seat</option>
+                        <option value="2">2 seats</option>
+                        <option value="3" selected>3 seats</option>
+                        <option value="4">4 seats</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Pickup Note (optional)</label>
+                    <input type="text" name="pickup_note" class="form-input" placeholder="e.g. Near Walmart on South Willow St">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Dropoff Note (optional)</label>
+                    <input type="text" name="dropoff_note" class="form-input" placeholder="e.g. MUB parking lot">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Price per Seat ($)</label>
+                    <input type="number" name="price_per_seat" class="form-input" value="0" min="0" step="0.50" placeholder="0 = Free">
+                </div>
+
+                <button type="submit" class="btn btn-gold btn-block">Post Ride</button>
+            </form>
+        </div>
+    </div>
+
+</body>
+</html>

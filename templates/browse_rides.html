@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find Rides — RouteMate</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="brand">RouteMate</a>
+            <div class="nav-links">
+                <a href="/dashboard">Dashboard</a>
+                <a href="/browse">Find Rides</a>
+                <a href="/post-ride">Post Ride</a>
+                <a href="/logout" class="btn btn-outline">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="auth-page" style="align-items:flex-start;padding-top:2rem;">
+        <div style="width:100%;max-width:800px;">
+            <h1 style="color:#1a3c40;margin-bottom:1rem;">Find a Ride</h1>
+
+            <!-- Filters -->
+            <form method="GET" action="/browse" style="display:flex;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap;">
+                <div class="form-group" style="flex:1;min-width:180px;">
+                    <label class="form-label">Direction</label>
+                    <select name="direction" class="form-input">
+                        <option value="all" {% if filter_direction == 'all' %}selected{% endif %}>Both Directions</option>
+                        <option value="manchester_to_durham" {% if filter_direction == 'manchester_to_durham' %}selected{% endif %}>Manchester → Durham</option>
+                        <option value="durham_to_manchester" {% if filter_direction == 'durham_to_manchester' %}selected{% endif %}>Durham → Manchester</option>
+                    </select>
+                </div>
+                <div class="form-group" style="flex:1;min-width:180px;">
+                    <label class="form-label">Date</label>
+                    <input type="date" name="ride_date" class="form-input" value="{{ filter_date }}">
+                </div>
+                <button type="submit" class="btn btn-gold" style="align-self:flex-end;">Search</button>
+            </form>
+
+            <!-- Rides List -->
+            {% if rides %}
+                {% for ride in rides %}
+                <div style="background:white;padding:1.25rem;border-radius:12px;margin-bottom:1rem;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+                        <span style="background:rgba(26,60,64,0.08);color:#1a3c40;padding:4px 12px;border-radius:20px;font-size:0.8rem;font-weight:600;">
+                            {% if ride.direction == 'manchester_to_durham' %}
+                                Manchester → Durham
+                            {% else %}
+                                Durham → Manchester
+                            {% endif %}
+                        </span>
+                        <span style="background:#d4edda;color:#27ae60;padding:4px 10px;border-radius:20px;font-size:0.8rem;font-weight:600;">
+                            {{ ride.available_seats }} seat{{ 's' if ride.available_seats != 1 }} left
+                        </span>
+                    </div>
+                    <div style="margin:0.75rem 0;display:flex;gap:1.5rem;font-size:0.9rem;color:#495057;">
+                        <span>📅 {{ ride.ride_date }}</span>
+                        <span>🕐 {{ ride.departure_time }}</span>
+                        <span>👤 {{ ride.driver_name }}</span>
+                    </div>
+                    {% if ride.pickup_note %}
+                        <p style="font-size:0.85rem;color:#6c757d;margin-top:0.5rem;">📍 Pickup: {{ ride.pickup_note }}</p>
+                    {% endif %}
+                    {% if ride.dropoff_note %}
+                        <p style="font-size:0.85rem;color:#6c757d;">🏁 Dropoff: {{ ride.dropoff_note }}</p>
+                    {% endif %}
+                    <div style="margin-top:0.75rem;display:flex;justify-content:space-between;align-items:center;">
+                        <span style="font-weight:600;color:#1a3c40;">
+                            {% if ride.price_per_seat > 0 %}
+                                ${{ '%.2f' | format(ride.price_per_seat / 100) }}
+                            {% else %}
+                                Free
+                            {% endif %}
+                        </span>
+                        {% if ride.available_seats > 0 and ride.driver_id != user.id %}
+                            <form method="POST" action="/book-ride">
+                                <input type="hidden" name="ride_id" value="{{ ride.id }}">
+                                <button type="submit" class="btn btn-gold" style="padding:6px 16px;font-size:0.85rem;">Book Seat</button>
+                            </form>
+                        {% endif %}
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div style="text-align:center;padding:3rem;color:#6c757d;">
+                    <p>No rides found. Try a different date or direction.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>

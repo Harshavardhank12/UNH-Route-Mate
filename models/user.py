@@ -1,4 +1,5 @@
 from sqlalchemy import Column, Integer, String, Boolean, DateTime
+from sqlalchemy.orm import relationship
 from sqlalchemy.sql import func
 from database import Base
 
@@ -16,3 +17,6 @@ class User(Base):
     car_color = Column(String(50), nullable=True)
     license_plate = Column(String(20), nullable=True)
     created_at = Column(DateTime, server_default=func.now())
+
+    rides_offered = relationship("Ride", back_populates="driver")
+    bookings = relationship("Booking", back_populates="rider")
