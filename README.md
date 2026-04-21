@@ -1,16 +1,22 @@
-# Routemate — Backend Prototype
+# RouteMate
 
-This repository contains the working prototype for Routemate, a fixed-route commute-sharing application for travelers between Manchester and Durham, New Hampshire.
+A fixed-route commute-sharing web application for travelers between Manchester and Durham, New Hampshire.
 
-## Current Functionality
+## About
 
-- FastAPI backend with MySQL database connection
+RouteMate connects UNH students and commuters who travel the same route. Drivers post rides with date, time, direction, and available seats. Riders browse and book seats. Simple carpooling for a fixed route.
+
+## Features
+
 - User registration with driver/rider distinction
-- Login and logout with JWT cookie-based authentication
-- Password hashing using bcrypt
-- Landing page with project overview
-- Signup and login pages with form validation
-- Basic dashboard page after login
+- Login and logout with JWT cookie authentication
+- Post rides (drivers only) with pickup/dropoff notes and pricing
+- Browse rides with direction and date filters
+- Book and cancel seats
+- My Rides page for drivers to see passengers
+- My Bookings page for riders to manage bookings
+- Profile page to edit user details
+- Automated tests with pytest
 
 ## Tech Stack
 
@@ -20,35 +26,40 @@ This repository contains the working prototype for Routemate, a fixed-route comm
 - SQLAlchemy ORM
 - Jinja2 Templates
 - HTML / CSS / JavaScript
+- bcrypt + JWT for authentication
 
-## How to Run
+## Setup
 
 1. Install dependencies:
-```
-   pip install -r requirements.txt
-```
+pip install -r requirements.txt
 
-2. Make sure MySQL is running and create the database:
+2. Create MySQL database:
 ```sql
    CREATE DATABASE routemate;
 ```
+3. Create a `.env` file:
+DATABASE_URL=mysql+pymysql://root:yourpassword@localhost:3306/routemate
+SECRET_KEY=your-secret-key
 
-3. Update the password in `database.py` with your MySQL root password.
+4. Run the app:
+python -m uvicorn app:app --reload
 
-4. Start the server:
-```
-   uvicorn app:app --reload
-```
-
-5. Open `http://127.0.0.1:8000` in your browser.
+5. Open http://127.0.0.1:8000
 
 ## Project Structure
-```
+
 ├── docs/                  # Project documentation
 ├── models/                # SQLAlchemy database models
 ├── static/css/            # Stylesheets
 ├── templates/             # Jinja2 HTML templates
+├── tests/                 # Automated tests
 ├── utils/                 # Auth helpers (hashing, JWT)
 ├── app.py                 # FastAPI application
 ├── database.py            # Database connection
+├── .env                   # Environment variables (not in git)
+├── .env.example           # Example environment config
 └── requirements.txt       # Python dependencies
+
+## Testing
+
+ python -m pytest tests/test_app.py -v
