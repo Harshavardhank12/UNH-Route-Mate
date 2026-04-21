@@ -47,7 +47,7 @@
                         <span>👤 {{ booking.driver_name }}</span>
                         <span>💺 {{ booking.seats_booked }} seat{{ 's' if booking.seats_booked != 1 }}</span>
                     </div>
-                    {% if booking.status == 'confirmed' %}
+                    {% if booking.status.lower() == 'confirmed' %}
                     <div style="margin-top:0.75rem;">
                         <form method="POST" action="/cancel-booking">
                             <input type="hidden" name="booking_id" value="{{ booking.id }}">
