@@ -14,7 +14,12 @@
             <div class="nav-links">
                 <a href="/dashboard">Dashboard</a>
                 <a href="/browse">Find Rides</a>
+                {% if user.is_driver %}
+                    <a href="/post-ride">Post Ride</a>
+                    <a href="/my-rides">My Rides</a>
+                {% endif %}
                 <a href="/my-bookings">My Bookings</a>
+                <a href="/profile">Profile</a>
                 <a href="/logout" class="btn btn-outline">Logout</a>
             </div>
         </div>
