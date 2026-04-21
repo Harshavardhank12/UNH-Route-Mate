@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Rides — RouteMate</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="/" class="brand">RouteMate</a>
+            <div class="nav-links">
+                <a href="/dashboard">Dashboard</a>
+                <a href="/browse">Find Rides</a>
+                {% if user.is_driver %}
+                    <a href="/post-ride">Post Ride</a>
+                    <a href="/my-rides">My Rides</a>
+                {% endif %}
+                <a href="/my-bookings">My Bookings</a>
+                <a href="/profile">Profile</a>
+                <a href="/logout" class="btn btn-outline">Logout</a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="auth-page" style="align-items:flex-start;padding-top:2rem;">
+        <div style="width:100%;max-width:800px;">
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+                <h1 style="color:#1a3c40;">My Posted Rides</h1>
+                <a href="/post-ride" class="btn btn-gold">Post New Ride</a>
+            </div>
+
+            {% if rides %}
+                {% for ride in rides %}
+                <div style="background:white;padding:1.25rem;border-radius:12px;margin-bottom:1rem;box-shadow:0 2px 8px rgba(0,0,0,0.06);">
+                    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.5rem;">
+                        <span style="background:rgba(26,60,64,0.08);color:#1a3c40;padding:4px 12px;border-radius:20px;font-size:0.8rem;font-weight:600;">
+                            {% if ride.direction == 'manchester_to_durham' or ride.direction == 'MANCHESTER_TO_DURHAM' %}
+                                Manchester → Durham
+                            {% else %}
+                                Durham → Manchester
+                            {% endif %}
+                        </span>
+                        {% if ride.status.upper() == 'ACTIVE' %}
+                            <span style="background:#d4edda;color:#27ae60;padding:4px 10px;border-radius:20px;font-size:0.8rem;font-weight:600;">active</span>
+                        {% elif ride.status.upper() == 'FULL' %}
+                            <span style="background:rgba(212,168,67,0.15);color:#c9984a;padding:4px 10px;border-radius:20px;font-size:0.8rem;font-weight:600;">full</span>
+                        {% else %}
+                            <span style="background:#f8d7da;color:#c0392b;padding:4px 10px;border-radius:20px;font-size:0.8rem;font-weight:600;">{{ ride.status.lower() }}</span>
+                        {% endif %}
+                    </div>
+                    <div style="margin:0.75rem 0;display:flex;gap:1.5rem;font-size:0.9rem;color:#495057;">
+                        <span>📅 {{ ride.ride_date }}</span>
+                        <span>🕐 {{ ride.departure_time }}</span>
+                        <span>💺 {{ ride.available_seats }}/{{ ride.total_seats }} seats left</span>
+                    </div>
+                    {% if ride.pickup_note %}
+                        <p style="font-size:0.85rem;color:#6c757d;">📍 Pickup: {{ ride.pickup_note }}</p>
+                    {% endif %}
+                    {% if ride.dropoff_note %}
+                        <p style="font-size:0.85rem;color:#6c757d;">🏁 Dropoff: {{ ride.dropoff_note }}</p>
+                    {% endif %}
+
+                    {% if ride.passengers %}
+                    <div style="margin-top:0.75rem;padding-top:0.75rem;border-top:1px solid #e2e6ea;">
+                        <p style="font-size:0.85rem;font-weight:600;color:#495057;margin-bottom:0.5rem;">Passengers:</p>
+                        {% for passenger in ride.passengers %}
+                        <div style="display:flex;align-items:center;gap:8px;padding:4px 0;font-size:0.88rem;color:#6c757d;">
+                            <span>👤 {{ passenger.name }}</span>
+                            <span>💺 {{ passenger.seats }} seat{{ 's' if passenger.seats != 1 }}</span>
+                            {% if passenger.phone %}
+                                <span>📞 {{ passenger.phone }}</span>
+                            {% endif %}
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <p style="margin-top:0.75rem;font-size:0.85rem;color:#adb5bd;font-style:italic;">No bookings yet</p>
+                    {% endif %}
+
+                    {% if ride.status.upper() == 'ACTIVE' %}
+                    <div style="margin-top:0.75rem;display:flex;gap:0.5rem;">
+                        <form method="POST" action="/cancel-ride">
+                            <input type="hidden" name="ride_id" value="{{ ride.id }}">
+                            <button type="submit" class="btn" style="padding:6px 16px;font-size:0.85rem;background:transparent;color:#c0392b;border:1.5px solid #c0392b;border-radius:8px;">Cancel Ride</button>
+                        </form>
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+            {% else %}
+                <div style="text-align:center;padding:3rem;color:#6c757d;">
+                    <p>You haven't posted any rides yet.</p>
+                    <a href="/post-ride" class="btn btn-gold" style="margin-top:1rem;">Post Your First Ride</a>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>
