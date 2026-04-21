@@ -409,3 +409,36 @@ def cancel_ride(
 
     db.commit()
     return RedirectResponse(url="/my-rides", status_code=303)
+
+
+@app.get("/profile", response_class=HTMLResponse)
+def profile_page(request: Request, db: Session = Depends(get_db)):
+    user = get_current_user(request, db)
+    if not user:
+        return RedirectResponse(url="/login")
+    return templates.TemplateResponse("profile.html", {"request": request, "user": user})
+
+
+@app.post("/profile")
+def update_profile(
+    full_name: str = Form(...),
+    phone: str = Form(""),
+    is_driver: Optional[str] = Form(None),
+    car_model: str = Form(""),
+    car_color: str = Form(""),
+    license_plate: str = Form(""),
+    request: Request = None,
+    db: Session = Depends(get_db),
+):
+    user = get_current_user(request, db)
+    if not user:
+        return RedirectResponse(url="/login")
+
+    user.full_name = full_name
+    user.phone = phone or None
+    user.is_driver = is_driver == "on"
+    user.car_model = car_model or None
+    user.car_color = car_color or None
+    user.license_plate = license_plate or None
+    db.commit()
+    return RedirectResponse(url="/profile", status_code=303)
