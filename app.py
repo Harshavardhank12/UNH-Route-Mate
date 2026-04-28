@@ -178,7 +178,7 @@ def create_ride(
         pickup_note=pickup_note or None,
         dropoff_note=dropoff_note or None,
         price_per_seat=int(price_per_seat * 100),
-        status="active",
+        status="ACTIVE",
     )
     db.add(ride)
     db.commit()
@@ -255,7 +255,7 @@ def book_ride(
     existing = db.query(Booking).filter(
         Booking.ride_id == ride_id,
         Booking.rider_id == user.id,
-        Booking.status == "confirmed"
+        Booking.status == "CONFIRMED"
     ).first()
     if existing:
         return RedirectResponse(url="/browse", status_code=303)
@@ -265,11 +265,11 @@ def book_ride(
         ride_id=ride_id,
         rider_id=user.id,
         seats_booked=1,
-        status="confirmed",
+        status="CONFIRMED",
     )
     ride.available_seats -= 1
     if ride.available_seats <= 0:
-        ride.status = "full"
+        ride.status = "FULL"
 
     db.add(booking)
     db.commit()
@@ -293,14 +293,14 @@ def cancel_booking(
     if not booking:
         return RedirectResponse(url="/my-bookings", status_code=303)
 
-    booking.status = "cancelled"
+    booking.status = "CANCELLED"
 
     # Restore seat on ride
     ride = db.query(Ride).filter(Ride.id == booking.ride_id).first()
     if ride:
         ride.available_seats += 1
-        if ride.status == "full":
-            ride.status = "active"
+        if ride.status == "FULL":
+            ride.status = "ACTIVE"
 
     db.commit()
     return RedirectResponse(url="/my-bookings", status_code=303)
