@@ -14,7 +14,12 @@
             <div class="nav-links">
                 <a href="/dashboard">Dashboard</a>
                 <a href="/browse">Find Rides</a>
+                {% if user.is_driver %}
+                    <a href="/post-ride">Post Ride</a>
+                    <a href="/my-rides">My Rides</a>
+                {% endif %}
                 <a href="/my-bookings">My Bookings</a>
+                <a href="/profile">Profile</a>
                 <a href="/logout" class="btn btn-outline">Logout</a>
             </div>
         </div>
@@ -47,7 +52,7 @@
                         <span>👤 {{ booking.driver_name }}</span>
                         <span>💺 {{ booking.seats_booked }} seat{{ 's' if booking.seats_booked != 1 }}</span>
                     </div>
-                    {% if booking.status == 'confirmed' %}
+                    {% if booking.status.lower() == 'confirmed' %}
                     <div style="margin-top:0.75rem;">
                         <form method="POST" action="/cancel-booking">
                             <input type="hidden" name="booking_id" value="{{ booking.id }}">

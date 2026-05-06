@@ -178,7 +178,7 @@ def create_ride(
         pickup_note=pickup_note or None,
         dropoff_note=dropoff_note or None,
         price_per_seat=int(price_per_seat * 100),
-        status="active",
+        status="ACTIVE",
     )
     db.add(ride)
     db.commit()
@@ -255,7 +255,7 @@ def book_ride(
     existing = db.query(Booking).filter(
         Booking.ride_id == ride_id,
         Booking.rider_id == user.id,
-        Booking.status == "confirmed"
+        Booking.status == "CONFIRMED"
     ).first()
     if existing:
         return RedirectResponse(url="/browse", status_code=303)
@@ -265,11 +265,11 @@ def book_ride(
         ride_id=ride_id,
         rider_id=user.id,
         seats_booked=1,
-        status="confirmed",
+        status="CONFIRMED",
     )
     ride.available_seats -= 1
     if ride.available_seats <= 0:
-        ride.status = "full"
+        ride.status = "FULL"
 
     db.add(booking)
     db.commit()
@@ -293,14 +293,14 @@ def cancel_booking(
     if not booking:
         return RedirectResponse(url="/my-bookings", status_code=303)
 
-    booking.status = "cancelled"
+    booking.status = "CANCELLED"
 
     # Restore seat on ride
     ride = db.query(Ride).filter(Ride.id == booking.ride_id).first()
     if ride:
         ride.available_seats += 1
-        if ride.status == "full":
-            ride.status = "active"
+        if ride.status == "FULL":
+            ride.status = "ACTIVE"
 
     db.commit()
     return RedirectResponse(url="/my-bookings", status_code=303)
@@ -333,3 +333,112 @@ def my_bookings(request: Request, db: Session = Depends(get_db)):
         "user": user,
         "bookings": bookings_with_info,
     })
+
+
+@app.get("/my-rides", response_class=HTMLResponse)
+def my_rides(request: Request, db: Session = Depends(get_db)):
+    user = get_current_user(request, db)
+    if not user or not user.is_driver:
+        return RedirectResponse(url="/dashboard")
+
+    rides = db.query(Ride).filter(
+        Ride.driver_id == user.id
+    ).order_by(Ride.ride_date.desc()).all()
+
+    rides_with_info = []
+    for ride in rides:
+        bookings = db.query(Booking).filter(
+            Booking.ride_id == ride.id,
+            Booking.status.in_(["confirmed", "CONFIRMED"])
+        ).all()
+
+        passengers = []
+        for booking in bookings:
+            rider = db.query(User).filter(User.id == booking.rider_id).first()
+            if rider:
+                passengers.append({
+                    "name": rider.full_name,
+                    "phone": rider.phone,
+                    "seats": booking.seats_booked,
+                })
+
+        rides_with_info.append({
+            "id": ride.id,
+            "direction": ride.direction,
+            "ride_date": ride.ride_date,
+            "departure_time": ride.departure_time,
+            "total_seats": ride.total_seats,
+            "available_seats": ride.available_seats,
+            "pickup_note": ride.pickup_note,
+            "dropoff_note": ride.dropoff_note,
+            "status": ride.status,
+            "passengers": passengers,
+        })
+
+    return templates.TemplateResponse("my_rides.html", {
+        "request": request,
+        "user": user,
+        "rides": rides_with_info,
+    })
+
+
+@app.post("/cancel-ride")
+def cancel_ride(
+    ride_id: int = Form(...),
+    request: Request = None,
+    db: Session = Depends(get_db),
+):
+    user = get_current_user(request, db)
+    if not user:
+        return RedirectResponse(url="/login")
+
+    ride = db.query(Ride).filter(
+        Ride.id == ride_id,
+        Ride.driver_id == user.id
+    ).first()
+    if not ride:
+        return RedirectResponse(url="/my-rides", status_code=303)
+
+    ride.status = "CANCELLED"
+
+    # Cancel all bookings for this ride
+    db.query(Booking).filter(
+        Booking.ride_id == ride_id,
+        Booking.status.in_(["confirmed", "CONFIRMED"])
+    ).update({"status": "CANCELLED"}, synchronize_session="fetch")
+
+    db.commit()
+    return RedirectResponse(url="/my-rides", status_code=303)
+
+
+@app.get("/profile", response_class=HTMLResponse)
+def profile_page(request: Request, db: Session = Depends(get_db)):
+    user = get_current_user(request, db)
+    if not user:
+        return RedirectResponse(url="/login")
+    return templates.TemplateResponse("profile.html", {"request": request, "user": user})
+
+
+@app.post("/profile")
+def update_profile(
+    full_name: str = Form(...),
+    phone: str = Form(""),
+    is_driver: Optional[str] = Form(None),
+    car_model: str = Form(""),
+    car_color: str = Form(""),
+    license_plate: str = Form(""),
+    request: Request = None,
+    db: Session = Depends(get_db),
+):
+    user = get_current_user(request, db)
+    if not user:
+        return RedirectResponse(url="/login")
+
+    user.full_name = full_name
+    user.phone = phone or None
+    user.is_driver = is_driver == "on"
+    user.car_model = car_model or None
+    user.car_color = car_color or None
+    user.license_plate = license_plate or None
+    db.commit()
+    return RedirectResponse(url="/profile", status_code=303)
