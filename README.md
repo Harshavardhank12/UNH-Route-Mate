@@ -62,4 +62,7 @@ python -m uvicorn app:app --reload
 
 ## Testing
 
- python -m pytest tests/test_app.py -v
+The project includes 75 automated tests using pytest organized into four categories: page load tests (33), redirect tests (30), static file tests (6), and invalid route tests (6).
+
+To run the tests:
+python -m pytest tests/test_app.py -v
